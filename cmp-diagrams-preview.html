@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMP汇报图预览</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px;
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 35%);
+      color: var(--text);
+      font: 14px/1.5 "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+    p {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .node-blue { fill: #dae8fc; stroke: #6c8ebf; }
+    .node-green { fill: #d5e8d4; stroke: #82b366; }
+    .node-yellow { fill: #fff2cc; stroke: #d6b656; }
+    .node-red { fill: #f8cecc; stroke: #b85450; }
+    .node-purple { fill: #e1d5e7; stroke: #9673a6; }
+    .node-orange { fill: #ffe6cc; stroke: #d79b00; }
+    .node {
+      stroke-width: 2;
+      rx: 16;
+      ry: 16;
+    }
+    .label {
+      font-size: 16px;
+      font-weight: 600;
+      fill: #1f2937;
+    }
+    .sub {
+      font-size: 13px;
+      font-weight: 500;
+      fill: #334155;
+    }
+    .arrow {
+      stroke: #64748b;
+      stroke-width: 2.5;
+      fill: none;
+      marker-end: url(#arrow);
+    }
+    .dash {
+      stroke-dasharray: 8 6;
+    }
+  </style>
+</head>
+<body>
+  <h1>CMP汇报图预览</h1>
+  <p>这是根据 `CMP汇报图.drawio` 生成的可视化预览页。你直接看这个页面就行，后续如果要继续改图，我再同步改 draw.io 文件。</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. CMP总体架构</h2>
+      <svg viewBox="0 0 1500 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#64748b"></path>
+          </marker>
+        </defs>
+        <rect class="node node-blue" x="640" y="30" width="220" height="60"></rect>
+        <text class="label" x="750" y="68" text-anchor="middle">CMP云管理平台</text>
+
+        <rect class="node node-yellow" x="70" y="170" width="170" height="60"></rect>
+        <text class="label" x="155" y="207" text-anchor="middle">概览</text>
+
+        <rect class="node node-green" x="280" y="160" width="230" height="80"></rect>
+        <text class="label" x="395" y="193" text-anchor="middle">组织管理</text>
+        <text class="sub" x="395" y="215" text-anchor="middle">组织架构 / 角色管理 / 用户管理</text>
+
+        <rect class="node node-green" x="560" y="160" width="220" height="80"></rect>
+        <text class="label" x="670" y="193" text-anchor="middle">云账号与项目</text>
+        <text class="sub" x="670" y="215" text-anchor="middle">云账号 / 项目管理</text>
+
+        <rect class="node node-green" x="835" y="160" width="260" height="80"></rect>
+        <text class="label" x="965" y="193" text-anchor="middle">资源中心</text>
+        <text class="sub" x="965" y="215" text-anchor="middle">资源目录 / 资源列表 / 资源包 / 未归组资源</text>
+
+        <rect class="node node-red" x="1160" y="160" width="230" height="80"></rect>
+        <text class="label" x="1275" y="193" text-anchor="middle">申请与审核</text>
+        <text class="sub" x="1275" y="215" text-anchor="middle">申请记录 / 核验记录 / 审核记录</text>
+
+        <rect class="node node-purple" x="400" y="330" width="300" height="95"></rect>
+        <text class="label" x="550" y="365" text-anchor="middle">部门配置</text>
+        <text class="sub" x="550" y="388" text-anchor="middle">系统账号配置 / 资源创建设置</text>
+        <text class="sub" x="550" y="408" text-anchor="middle">资源审批配置 / 工单处理配置</text>
+
+        <rect class="node node-purple" x="810" y="330" width="230" height="95"></rect>
+        <text class="label" x="925" y="365" text-anchor="middle">工单与审计</text>
+        <text class="sub" x="925" y="392" text-anchor="middle">工单管理 / 操作审计</text>
+
+        <path class="arrow" d="M750 90 L155 170"></path>
+        <path class="arrow" d="M750 90 L395 160"></path>
+        <path class="arrow" d="M750 90 L670 160"></path>
+        <path class="arrow" d="M750 90 L965 160"></path>
+        <path class="arrow" d="M750 90 L1275 160"></path>
+        <path class="arrow" d="M965 240 L550 330"></path>
+        <path class="arrow" d="M1275 240 L925 330"></path>
+      </svg>
+    </section>
+
+    <section class="card">
+      <h2>2. 组织与权限</h2>
+      <svg viewBox="0 0 1400 620" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#64748b"></path>
+          </marker>
+        </defs>
+        <style>.a2{marker-end:url(#arrow2)}</style>
+        <rect class="node node-blue" x="620" y="30" width="160" height="60"></rect>
+        <text class="label" x="700" y="67" text-anchor="middle">平台超管</text>
+
+        <rect class="node node-green" x="620" y="145" width="160" height="60"></rect>
+        <text class="label" x="700" y="182" text-anchor="middle">部门</text>
+
+        <rect class="node node-green" x="360" y="270" width="160" height="60"></rect>
+        <text class="label" x="440" y="307" text-anchor="middle">一级组</text>
+
+        <rect class="node node-green" x="860" y="270" width="160" height="60"></rect>
+        <text class="label" x="940" y="307" text-anchor="middle">二级组</text>
+
+        <rect class="node node-yellow" x="860" y="395" width="160" height="60"></rect>
+        <text class="label" x="940" y="432" text-anchor="middle">成员</text>
+
+        <rect class="node node-red" x="80" y="145" width="220" height="80"></rect>
+        <text class="label" x="190" y="178" text-anchor="middle">角色权限</text>
+        <text class="sub" x="190" y="202" text-anchor="middle">决定模块操作权限</text>
+
+        <rect class="node node-red" x="70" y="290" width="240" height="80"></rect>
+        <text class="label" x="190" y="323" text-anchor="middle">资源权限</text>
+        <text class="sub" x="190" y="347" text-anchor="middle">决定资源可见与可操作范围</text>
+
+        <rect class="node node-orange" x="65" y="445" width="250" height="60"></rect>
+        <text class="sub" x="190" y="482" text-anchor="middle">Reporter / Developer / Master</text>
+
+        <path class="arrow a2" d="M700 90 L700 145"></path>
+        <path class="arrow a2" d="M700 205 L440 270"></path>
+        <path class="arrow a2" d="M700 205 L940 270"></path>
+        <path class="arrow a2" d="M940 330 L940 395"></path>
+        <path class="arrow a2 dash" d="M300 185 L860 425"></path>
+        <path class="arrow a2 dash" d="M310 330 L860 425"></path>
+        <path class="arrow a2" d="M190 370 L190 445"></path>
+      </svg>
+    </section>
+
+    <section class="card">
+      <h2>3. 账号-项目-资源归属</h2>
+      <svg viewBox="0 0 1500 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#64748b"></path>
+          </marker>
+        </defs>
+        <style>.a3{marker-end:url(#arrow3)}</style>
+        <rect class="node node-blue" x="90" y="220" width="140" height="60"></rect>
+        <text class="label" x="160" y="257" text-anchor="middle">部门</text>
+
+        <rect class="node node-green" x="350" y="135" width="170" height="60"></rect>
+        <text class="label" x="435" y="172" text-anchor="middle">主账号</text>
+
+        <rect class="node node-yellow" x="350" y="295" width="170" height="70"></rect>
+        <text class="label" x="435" y="325" text-anchor="middle">子账号</text>
+        <text class="sub" x="435" y="348" text-anchor="middle">按需补充能力</text>
+
+        <rect class="node node-green" x="650" y="220" width="190" height="60"></rect>
+        <text class="label" x="745" y="257" text-anchor="middle">项目 / AppCode</text>
+
+        <rect class="node node-red" x="970" y="220" width="170" height="60"></rect>
+        <text class="label" x="1055" y="257" text-anchor="middle">云上资源</text>
+
+        <rect class="node node-purple" x="1260" y="220" width="190" height="60"></rect>
+        <text class="label" x="1355" y="257" text-anchor="middle">平台统一纳管</text>
+
+        <path class="arrow a3" d="M230 250 L350 165"></path>
+        <path class="arrow a3 dash" d="M230 250 L350 330"></path>
+        <path class="arrow a3" d="M230 250 L650 250"></path>
+        <path class="arrow a3" d="M520 165 L970 250"></path>
+        <path class="arrow a3" d="M840 250 L970 250"></path>
+        <path class="arrow a3" d="M1140 250 L1260 250"></path>
+      </svg>
+    </section>
+
+    <section class="card">
+      <h2>4. 资源申请主流程</h2>
+      <svg viewBox="0 0 2050 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#64748b"></path>
+          </marker>
+        </defs>
+        <style>.a4{marker-end:url(#arrow4)}</style>
+        <rect class="node node-blue" x="30" y="220" width="150" height="60"></rect>
+        <text class="label" x="105" y="257" text-anchor="middle">用户进入平台</text>
+        <rect class="node node-yellow" x="240" y="220" width="150" height="60"></rect>
+        <text class="label" x="315" y="257" text-anchor="middle">选择资源类型</text>
+        <rect class="node node-yellow" x="450" y="220" width="150" height="60"></rect>
+        <text class="label" x="525" y="257" text-anchor="middle">填写申请信息</text>
+        <rect class="node node-yellow" x="660" y="220" width="180" height="60"></rect>
+        <text class="label" x="750" y="257" text-anchor="middle">关联组织 / 项目</text>
+        <rect class="node node-red" x="900" y="220" width="130" height="60"></rect>
+        <text class="label" x="965" y="257" text-anchor="middle">提交申请</text>
+        <rect class="node node-red" x="1090" y="140" width="130" height="60"></rect>
+        <text class="label" x="1155" y="177" text-anchor="middle">核验记录</text>
+        <rect class="node node-red" x="1090" y="300" width="130" height="60"></rect>
+        <text class="label" x="1155" y="337" text-anchor="middle">审核记录</text>
+        <rect class="node node-green" x="1290" y="220" width="130" height="60"></rect>
+        <text class="label" x="1355" y="257" text-anchor="middle">审批通过</text>
+        <rect class="node node-green" x="1480" y="220" width="180" height="60"></rect>
+        <text class="label" x="1570" y="257" text-anchor="middle">平台触发资源创建</text>
+        <rect class="node node-purple" x="1720" y="220" width="220" height="60"></rect>
+        <text class="label" x="1830" y="257" text-anchor="middle">资源纳入平台统一管理</text>
+
+        <path class="arrow a4" d="M180 250 L240 250"></path>
+        <path class="arrow a4" d="M390 250 L450 250"></path>
+        <path class="arrow a4" d="M600 250 L660 250"></path>
+        <path class="arrow a4" d="M840 250 L900 250"></path>
+        <path class="arrow a4" d="M1030 250 L1090 170"></path>
+        <path class="arrow a4" d="M1030 250 L1090 330"></path>
+        <path class="arrow a4" d="M1220 170 L1290 250"></path>
+        <path class="arrow a4" d="M1220 330 L1290 250"></path>
+        <path class="arrow a4" d="M1420 250 L1480 250"></path>
+        <path class="arrow a4" d="M1660 250 L1720 250"></path>
+      </svg>
+    </section>
+
+    <section class="card">
+      <h2>5. 部门配置</h2>
+      <svg viewBox="0 0 1500 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#64748b"></path>
+          </marker>
+        </defs>
+        <style>.a5{marker-end:url(#arrow5)}</style>
+        <rect class="node node-blue" x="660" y="60" width="180" height="60"></rect>
+        <text class="label" x="750" y="97" text-anchor="middle">部门配置</text>
+        <rect class="node node-purple" x="150" y="230" width="190" height="60"></rect>
+        <text class="label" x="245" y="267" text-anchor="middle">系统账号配置</text>
+        <rect class="node node-purple" x="450" y="230" width="190" height="60"></rect>
+        <text class="label" x="545" y="267" text-anchor="middle">资源创建设置</text>
+        <rect class="node node-purple" x="750" y="230" width="190" height="60"></rect>
+        <text class="label" x="845" y="267" text-anchor="middle">资源审批配置</text>
+        <rect class="node node-purple" x="1050" y="230" width="190" height="60"></rect>
+        <text class="label" x="1145" y="267" text-anchor="middle">工单处理配置</text>
+        <path class="arrow a5" d="M750 120 L245 230"></path>
+        <path class="arrow a5" d="M750 120 L545 230"></path>
+        <path class="arrow a5" d="M750 120 L845 230"></path>
+        <path class="arrow a5" d="M750 120 L1145 230"></path>
+      </svg>
+    </section>
+
+    <section class="card">
+      <h2>6. 用户操作路径</h2>
+      <svg viewBox="0 0 1600 560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow6" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#64748b"></path>
+          </marker>
+        </defs>
+        <style>.a6{marker-end:url(#arrow6)}</style>
+        <rect class="node node-blue" x="70" y="220" width="140" height="60"></rect>
+        <text class="label" x="140" y="257" text-anchor="middle">登录平台</text>
+        <rect class="node node-blue" x="280" y="220" width="140" height="60"></rect>
+        <text class="label" x="350" y="257" text-anchor="middle">进入概览页</text>
+        <rect class="node node-yellow" x="490" y="220" width="170" height="60"></rect>
+        <text class="label" x="575" y="257" text-anchor="middle">按角色展示菜单</text>
+
+        <rect class="node node-green" x="760" y="90" width="230" height="90"></rect>
+        <text class="label" x="875" y="125" text-anchor="middle">超级管理员</text>
+        <text class="sub" x="875" y="150" text-anchor="middle">组织 / 角色 / 用户管理</text>
+
+        <rect class="node node-green" x="760" y="215" width="260" height="90"></rect>
+        <text class="label" x="890" y="250" text-anchor="middle">部门负责人</text>
+        <text class="sub" x="890" y="275" text-anchor="middle">账号 / 项目 / 审批配置 / 资源管理</text>
+
+        <rect class="node node-green" x="760" y="340" width="230" height="90"></rect>
+        <text class="label" x="875" y="375" text-anchor="middle">普通成员</text>
+        <text class="sub" x="875" y="400" text-anchor="middle">资源申请 / 申请记录 / 资源查看</text>
+
+        <path class="arrow a6" d="M210 250 L280 250"></path>
+        <path class="arrow a6" d="M420 250 L490 250"></path>
+        <path class="arrow a6" d="M660 250 L760 135"></path>
+        <path class="arrow a6" d="M660 250 L760 260"></path>
+        <path class="arrow a6" d="M660 250 L760 385"></path>
+      </svg>
+    </section>
+  </div>
+</body>
+</html>
